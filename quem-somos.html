@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Conheça a história da Siri na Lata — mais de 30 anos fabricando camisetas e uniformes personalizados em Fortaleza, CE.">
+  <title>Quem Somos — Siri na Lata</title>
+  <link rel="icon" href="https://res.cloudinary.com/dslj0yjkm/image/upload/v1781643267/logo_rc943s.png" type="image/png">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+    @media (max-width: 768px) { .about-grid { grid-template-columns: 1fr; gap: 2.5rem; } }
+
+    .about-img-wrap {
+      position: relative;
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .about-img-wrap img {
+      width: 100%;
+      height: 480px;
+      object-fit: cover;
+      display: block;
+      border-radius: var(--radius);
+    }
+    .about-img-wrap::before {
+      content: '';
+      position: absolute;
+      inset: -2px;
+      border-radius: calc(var(--radius) + 2px);
+      background: linear-gradient(135deg, var(--blue-hi), transparent 60%);
+      z-index: -1;
+    }
+    .about-badge {
+      position: absolute;
+      bottom: 1.25rem;
+      left: 1.25rem;
+      background: var(--gold);
+      color: var(--navy);
+      font-weight: 800;
+      font-size: 1.35rem;
+      padding: 0.75rem 1.25rem;
+      border-radius: 10px;
+      line-height: 1.2;
+    }
+    .about-badge small { display: block; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; }
+
+    .about-text h2 { margin-bottom: 1.25rem; }
+    .about-text p { color: rgba(255,255,255,0.8); margin-bottom: 1rem; }
+    .about-text p:last-of-type { margin-bottom: 1.75rem; }
+
+    /* Timeline */
+    .timeline {
+      position: relative;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 28px;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: linear-gradient(180deg, var(--blue-hi), transparent);
+    }
+    .timeline-step {
+      display: flex;
+      gap: 1.5rem;
+      margin-bottom: 2.25rem;
+      align-items: flex-start;
+    }
+    .timeline-dot {
+      flex-shrink: 0;
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: var(--navy-mid);
+      border: 2px solid var(--blue-hi);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      position: relative;
+      z-index: 1;
+    }
+    .timeline-body h3 { font-size: 1.1rem; margin-bottom: 0.35rem; color: var(--blue-lo); }
+    .timeline-body p  { font-size: 0.9rem; color: var(--text-muted); }
+  </style>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="page-top">
+    <!-- Page Hero -->
+    <div class="page-hero">
+      <div class="container page-hero-content">
+        <span class="section-label">Nossa história</span>
+        <h1>Três décadas vestindo<br><span>Fortaleza e região</span></h1>
+      </div>
+    </div>
+
+    <!-- Sobre o fundador -->
+    <section class="section">
+      <div class="container">
+        <div class="about-grid">
+          <div class="about-img-wrap fade-up">
+            <img
+              src="https://res.cloudinary.com/dslj0yjkm/image/upload/v1781642713/propriet%C3%A1rio1_tjswzx.png"
+              alt="Proprietário da Siri na Lata em produção"
+              loading="lazy"
+            >
+            <div class="about-badge">
+              <small>Mais de</small>
+              30 anos
+              <small>de mercado</small>
+            </div>
+          </div>
+          <div class="about-text fade-up">
+            <span class="section-label">Quem somos</span>
+            <h2>Feito com as mãos,<br>entregue com orgulho</h2>
+            <p>
+              A Siri na Lata nasceu em Fortaleza com um propósito simples: fazer o cliente sentir orgulho do que veste. O que começou como uma pequena operação de serigrafia se tornou uma referência regional em confecção e personalização de peças.
+            </p>
+            <p>
+              Hoje, com mais de 30 anos de estrada, atendemos empresas, igrejas, escolas, eventos, times esportivos e qualquer pessoa que queira transformar uma ideia numa peça de qualidade. Cada pedido passa pela mesma atenção de sempre: da arte à entrega.
+            </p>
+            <p>
+              Somos <strong>líderes em sublimação</strong> na região e referência em serigrafia profissional. Mas o maior orgulho é o cliente que volta — e indica.
+            </p>
+            <a href="orcamento.html" class="btn btn-primary">Quero fazer um pedido</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ocean Divider -->
+    <div class="ocean-divider" aria-hidden="true">
+      <svg viewBox="0 0 1440 70" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0,35 C180,70 360,0 540,35 C720,70 900,0 1080,35 C1260,70 1440,0 1440,35 L1440,70 L0,70 Z" fill="#0E2358"/>
+        <path d="M0,35 C180,70 360,0 540,35 C720,70 900,0 1080,35 C1260,70 1440,0 1440,35 L1440,70 L0,70 Z" fill="#0E2358" transform="translate(720,0)"/>
+      </svg>
+    </div>
+
+    <!-- Timeline do processo -->
+    <section class="section section--alt" aria-label="Nosso processo">
+      <div class="container">
+        <div class="text-center fade-up" style="margin-bottom:3rem">
+          <span class="section-label">Do pedido à entrega</span>
+          <h2>Como funciona <span class="gradient-text">nosso processo</span></h2>
+        </div>
+        <div class="timeline">
+          <div class="timeline-step fade-up">
+            <div class="timeline-dot">🎨</div>
+            <div class="timeline-body">
+              <h3>Recebimento da Arte</h3>
+              <p>Você envia o arquivo ou a ideia. Nossa equipe analisa e, se necessário, orienta para garantir que a estampa fique perfeita na peça.</p>
+            </div>
+          </div>
+          <div class="timeline-step fade-up">
+            <div class="timeline-dot">✅</div>
+            <div class="timeline-body">
+              <h3>Aprovação</h3>
+              <p>Você aprova o layout e os detalhes antes de qualquer peça ser produzida. Nada sai sem o seu ok.</p>
+            </div>
+          </div>
+          <div class="timeline-step fade-up">
+            <div class="timeline-dot">⚙️</div>
+            <div class="timeline-body">
+              <h3>Produção Cuidadosa</h3>
+              <p>Cada etapa da serigrafia ou sublimação é realizada com atenção e controle de qualidade. Sem pressa que comprometa o resultado.</p>
+            </div>
+          </div>
+          <div class="timeline-step fade-up">
+            <div class="timeline-dot">📦</div>
+            <div class="timeline-body">
+              <h3>Entrega</h3>
+              <p>Peças conferidas, embaladas e prontas para o seu time vestir com orgulho. No prazo combinado.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="section text-center" aria-label="CTA">
+      <div class="container fade-up">
+        <span class="section-label">Vamos começar?</span>
+        <h2 style="margin-bottom:1rem">Fale com a gente agora</h2>
+        <p style="color:var(--text-muted); max-width:480px; margin:0 auto 2rem">
+          Orçamento sem compromisso. Resposta rápida pelo WhatsApp.
+        </p>
+        <a href="orcamento.html" class="btn btn-primary">Solicitar orçamento</a>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="js/layout.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

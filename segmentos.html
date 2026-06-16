@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Siri na Lata atende empresas, igrejas, eventos, escolas, quadrilhas e times esportivos. Uniformes e camisetas personalizadas em Fortaleza.">
+  <title>Segmentos — Siri na Lata</title>
+  <link rel="icon" href="https://res.cloudinary.com/dslj0yjkm/image/upload/v1781643267/logo_rc943s.png" type="image/png">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .segmento-block {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+      padding: 4rem 0;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .segmento-block:last-child { border-bottom: none; }
+    .segmento-block--reverse { direction: rtl; }
+    .segmento-block--reverse > * { direction: ltr; }
+    @media (max-width: 768px) {
+      .segmento-block,
+      .segmento-block--reverse { grid-template-columns: 1fr; gap: 2rem; direction: ltr; }
+    }
+    .segmento-img {
+      border-radius: var(--radius);
+      overflow: hidden;
+      position: relative;
+    }
+    .segmento-img img {
+      width: 100%;
+      height: 380px;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.6s ease;
+    }
+    .segmento-img:hover img { transform: scale(1.04); }
+    .segmento-img::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 50%, rgba(10,26,60,0.6) 100%);
+      z-index: 1;
+      pointer-events: none;
+    }
+    .seg-number {
+      font-size: 4rem;
+      font-weight: 900;
+      background: linear-gradient(135deg, var(--blue-hi), transparent);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1;
+      margin-bottom: 0.25rem;
+    }
+    .segmento-text h2 { font-size: 2rem; margin-bottom: 1rem; }
+    .segmento-text p  { color: rgba(255,255,255,0.8); margin-bottom: 1rem; font-size: 0.95rem; }
+    .segmento-text .tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.5rem; }
+    .tag {
+      background: rgba(79,168,255,0.1);
+      border: 1px solid rgba(79,168,255,0.2);
+      color: var(--blue-lo);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.25rem 0.7rem;
+      border-radius: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="page-top">
+    <div class="page-hero">
+      <div class="container page-hero-content">
+        <span class="section-label">Para quem fazemos</span>
+        <h1>Segmentos <span>atendidos</span></h1>
+      </div>
+    </div>
+
+    <section class="section" aria-label="Segmentos">
+      <div class="container">
+
+        <!-- Empresas -->
+        <div class="segmento-block fade-up">
+          <div class="segmento-img">
+            <img src="https://res.cloudinary.com/dslj0yjkm/image/upload/v1781642712/ciente1_dwotft.png"
+              alt="Equipe empresarial uniformizada" loading="lazy">
+          </div>
+          <div class="segmento-text">
+            <div class="seg-number">01</div>
+            <span class="section-label">Empresas</span>
+            <h2>Uniformize sua equipe, fortaleça sua marca</h2>
+            <p>Profissionalismo em cada detalhe. Uma equipe com a sua marca estampada representa muito mais você diante dos clientes. Atendemos de pequenas empresas a redes com dezenas de colaboradores.</p>
+            <div class="tags">
+              <span class="tag">Camisetas</span>
+              <span class="tag">Camisas Polo</span>
+              <span class="tag">Uniformes Completos</span>
+              <span class="tag">Bordado</span>
+            </div>
+            <a href="orcamento.html" class="btn btn-primary">Pedir orçamento para empresa</a>
+          </div>
+        </div>
+
+        <!-- Igrejas e Convenções -->
+        <div class="segmento-block segmento-block--reverse fade-up">
+          <div class="segmento-img">
+            <img src="https://res.cloudinary.com/dslj0yjkm/image/upload/v1781642713/produto5_azstef.png"
+              alt="Camisetas para igrejas e eventos" loading="lazy">
+          </div>
+          <div class="segmento-text">
+            <div class="seg-number">02</div>
+            <span class="section-label">Igrejas e Convenções</span>
+            <h2>Sua mensagem estampada em cada peça</h2>
+            <p>Congressos, retiros, eventos de jovens, louvores — a camiseta certa une o povo e fica de lembrança. Trabalhamos com todos os tamanhos de pedido e prazos especiais para grandes convenções.</p>
+            <div class="tags">
+              <span class="tag">Dry Promocional</span>
+              <span class="tag">Sublimação</span>
+              <span class="tag">Grandes Volumes</span>
+              <span class="tag">Entrega no Prazo</span>
+            </div>
+            <a href="orcamento.html" class="btn btn-primary">Pedir orçamento para minha igreja</a>
+          </div>
+        </div>
+
+        <!-- Eventos e Corridas -->
+        <div class="segmento-block fade-up">
+          <div class="segmento-img">
+            <img src="https://res.cloudinary.com/dslj0yjkm/image/upload/v1781642714/produto6_qwcn4l.png"
+              alt="Camisetas para corridas e eventos" loading="lazy">
+          </div>
+          <div class="segmento-text">
+            <div class="seg-number">03</div>
+            <span class="section-label">Eventos e Corridas</span>
+            <h2>Do aquecimento ao pódio, com a sua marca</h2>
+            <p>Corridas de rua, festivais, feiras, campanhas e muito mais. Peças leves, coloridas e personalizadas que viram lembrança positiva de qualquer evento.</p>
+            <div class="tags">
+              <span class="tag">Poliamida</span>
+              <span class="tag">Dry</span>
+              <span class="tag">Estampa Frente Total</span>
+              <span class="tag">Kits de Evento</span>
+            </div>
+            <a href="orcamento.html" class="btn btn-primary">Pedir orçamento para evento</a>
+          </div>
+        </div>
+
+        <!-- Escolas e Quadrilhas -->
+        <div class="segmento-block segmento-block--reverse fade-up">
+          <div class="segmento-img">
+            <img src="https://res.cloudinary.com/dslj0yjkm/image/upload/v1781642714/produto7_utkwvm.png"
+              alt="Camisetas para escolas e quadrilhas" loading="lazy">
+          </div>
+          <div class="segmento-text">
+            <div class="seg-number">04</div>
+            <span class="section-label">Escolas e Quadrilhas</span>
+            <h2>São João chegou — e a camiseta também</h2>
+            <p>Turmas, formaturas, gincanas e época de São João: a Siri na Lata é parceira de escolas e quadrilhas em Fortaleza há décadas. Arte especial, cores vibrantes e prazo garantido antes do arraiá.</p>
+            <div class="tags">
+              <span class="tag">Turmas de Formatura</span>
+              <span class="tag">Quadrilhas Juninas</span>
+              <span class="tag">Gincanas</span>
+              <span class="tag">Prazo Garantido</span>
+            </div>
+            <a href="orcamento.html" class="btn btn-primary">Pedir orçamento para escola</a>
+          </div>
+        </div>
+
+        <!-- Times -->
+        <div class="segmento-block fade-up">
+          <div class="segmento-img">
+            <img src="https://res.cloudinary.com/dslj0yjkm/image/upload/v1781642713/produto9_knjjt7.png"
+              alt="Uniformes para times esportivos" loading="lazy">
+          </div>
+          <div class="segmento-text">
+            <div class="seg-number">05</div>
+            <span class="section-label">Times Esportivos</span>
+            <h2>Veste o time, une a torcida</h2>
+            <p>Futebol, futsal, vôlei, beach tennis, ou qualquer esporte que você praticar. Uniformes com número, nome e escudo — feitos para jogar e durar.</p>
+            <div class="tags">
+              <span class="tag">Poliamida</span>
+              <span class="tag">Numeração</span>
+              <span class="tag">Nome do Jogador</span>
+              <span class="tag">Escudo Bordado</span>
+            </div>
+            <a href="orcamento.html" class="btn btn-primary">Pedir orçamento para o time</a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="section section--alt text-center" aria-label="CTA">
+      <div class="container fade-up">
+        <span class="section-label">Não encontrou seu segmento?</span>
+        <h2>Se você precisa de uma peça personalizada,<br><span class="gradient-text">a gente faz</span></h2>
+        <p style="color:var(--text-muted); max-width:480px; margin:1rem auto 2rem">
+          Atendemos qualquer necessidade de confecção e personalização. Fale com a gente e vamos encontrar a melhor solução.
+        </p>
+        <a href="orcamento.html" class="btn btn-primary">Falar com a equipe</a>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="js/layout.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

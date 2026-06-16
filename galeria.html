@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Galeria de trabalhos Siri na Lata — veja nossa produção de camisetas, uniformes e peças personalizadas.">
+  <title>Galeria — Siri na Lata</title>
+  <link rel="icon" href="https://res.cloudinary.com/dslj0yjkm/image/upload/v1781643267/logo_rc943s.png" type="image/png">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .gallery-grid {
+      columns: 3 280px;
+      column-gap: 1rem;
+    }
+    .gallery-item {
+      display: inline-block;
+      width: 100%;
+      margin-bottom: 1rem;
+      border-radius: var(--radius);
+      overflow: hidden;
+      cursor: zoom-in;
+      position: relative;
+      break-inside: avoid;
+    }
+    .gallery-item img {
+      width: 100%;
+      display: block;
+      transition: transform 0.45s ease;
+    }
+    .gallery-item:hover img { transform: scale(1.04); }
+    .gallery-item::after {
+      content: '🔍';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0.5);
+      font-size: 2rem;
+      background: rgba(10,26,60,0.7);
+      width: 54px;
+      height: 54px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      opacity: 0;
+      transition: opacity 0.3s, transform 0.3s;
+    }
+    .gallery-item:hover::after {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1);
+    }
+
+    .filter-bar {
+      display: flex;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+      margin-bottom: 2.5rem;
+      justify-content: center;
+    }
+    .filter-btn {
+      background: rgba(79,168,255,0.08);
+      border: 1px solid rgba(79,168,255,0.2);
+      color: rgba(255,255,255,0.7);
+      padding: 0.45rem 1.1rem;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      transition: background var(--transition), color var(--transition), border-color var(--transition);
+    }
+    .filter-btn:hover,
+    .filter-btn.active {
+      background: var(--blue-hi);
+      color: var(--navy);
+      border-color: var(--blue-hi);
+    }
+  </style>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="page-top">
+    <div class="page-hero">
+      <div class="container page-hero-content">
+        <span class="section-label">Nossa produção</span>
+        <h1>Galeria de <span>Trabalhos</span></h1>
+      </div>
+    </div>
+
+    <section class="section" aria-label="Galeria de fotos">
+      <div class="container">
+        <div class="text-center fade-up" style="margin-bottom:2rem">
+          <h2>Cada peça conta <span class="gradient-text">uma história</span></h2>
+          <p style="color:var(--text-muted); margin-top:0.75rem">Clique em qualquer imagem para ampliar</p>
+        </div>
+
+        <!-- Filter bar -->
+        <div class="filter-bar fade-up">
+          <button class="filter-btn active" data-filter="all">Todos</button>
+          <button class="filter-btn" data-filter="premium">Linha Premium</button>
+          <button class="filter-btn" data-filter="sublimacao">Sublimação</button>
+          <button class="filter-btn" data-filter="uniforme">Uniformes</button>
+        </div>
+
+        <!-- Masonry gallery -->
+        <div class="gallery-grid fade-up">
+          <div class="gallery-item" data-cat="premium">
+            <img
+              src="https://res.cloudinary.com/dslj0yjkm/image/upload/v1781642714/produto1_whihv6.png"
+              alt="Produto Siri na Lata 1"
+              data-lightbox="https://res.cloudinary.com/dslj0yjkm/image/upload/v1781642714/produto1_whihv6.png"
+              data-caption="Linha Premium — Fio 30.1"
+              loading="lazy"
+            >
+          </div>
+          <div class="gallery-item" data-cat="sublimacao">
+            <img
+              src="https://res.cloudinary.com/dslj0yjkm/image/upload/v1781642712/produto3_rxre4w.png"
+              alt="Produto Siri na Lata 3"
+              data-lightbox="https://res.cloudinary.com/dslj0yjkm/image/upload/v1781642712/produto3_rxre4w.png"
+              data-caption="Sublimação Dry"
+              loading="lazy"
+            >
+          </div>
+          <div class="gallery-item" data-cat="uniforme">
+            <img
+              src="https://res.cloudinary.com/dslj0yjkm/image/upload/v1781642712/produto4_j25old.png"
+              alt="Produto Siri na Lata 4"
+              data-lightbox="https://res.cloudinary.com/dslj0yjkm/image/upload/v1781642712/produto4_j25old.png"
+              data-caption="Poliamida — Uniformes"
+              loading="lazy"
+            >
+          </div>
+          <div class="gallery-item" data-cat="sublimacao">
+            <img
+              src="https://res.cloudinary.com/dslj0yjkm/image/upload/v1781642713/produto5_azstef.png"
+              alt="Produto Siri na Lata 5"
+              data-lightbox="https://res.cloudinary.com/dslj0yjkm/image/upload/v1781642713/produto5_azstef.png"
+              data-caption="Estampas personalizadas"
+              loading="lazy"
+            >
+          </div>
+          <div class="gallery-item" data-cat="premium">
+            <img
+              src="https://res.cloudinary.com/dslj0yjkm/image/upload/v1781642714/produto6_qwcn4l.png"
+              alt="Produto Siri na Lata 6"
+              data-lightbox="https://res.cloudinary.com/dslj0yjkm/image/upload/v1781642714/produto6_qwcn4l.png"
+              data-caption="Linha Premium — detalhe"
+              loading="lazy"
+            >
+          </div>
+          <div class="gallery-item" data-cat="uniforme">
+            <img
+              src="https://res.cloudinary.com/dslj0yjkm/image/upload/v1781642714/produto7_utkwvm.png"
+              alt="Produto Siri na Lata 7"
+              data-lightbox="https://res.cloudinary.com/dslj0yjkm/image/upload/v1781642714/produto7_utkwvm.png"
+              data-caption="Uniformes escolares e quadrilhas"
+              loading="lazy"
+            >
+          </div>
+          <div class="gallery-item" data-cat="sublimacao">
+            <img
+              src="https://res.cloudinary.com/dslj0yjkm/image/upload/v1781642715/produto8_ugum0h.png"
+              alt="Produto Siri na Lata 8"
+              data-lightbox="https://res.cloudinary.com/dslj0yjkm/image/upload/v1781642715/produto8_ugum0h.png"
+              data-caption="Sublimação frente total"
+              loading="lazy"
+            >
+          </div>
+          <div class="gallery-item" data-cat="premium">
+            <img
+              src="https://res.cloudinary.com/dslj0yjkm/image/upload/v1781642713/produto9_knjjt7.png"
+              alt="Produto Siri na Lata 9"
+              data-lightbox="https://res.cloudinary.com/dslj0yjkm/image/upload/v1781642713/produto9_knjjt7.png"
+              data-caption="Acabamento premium"
+              loading="lazy"
+            >
+          </div>
+          <div class="gallery-item" data-cat="uniforme">
+            <img
+              src="https://res.cloudinary.com/dslj0yjkm/image/upload/v1781642712/produto10_ptopzu.png"
+              alt="Produto Siri na Lata 10"
+              data-lightbox="https://res.cloudinary.com/dslj0yjkm/image/upload/v1781642712/produto10_ptopzu.png"
+              data-caption="Uniformes corporativos"
+              loading="lazy"
+            >
+          </div>
+          <div class="gallery-item" data-cat="sublimacao">
+            <img
+              src="https://res.cloudinary.com/dslj0yjkm/image/upload/v1781642712/produto11_nvrvqd.png"
+              alt="Produto Siri na Lata 11"
+              data-lightbox="https://res.cloudinary.com/dslj0yjkm/image/upload/v1781642712/produto11_nvrvqd.png"
+              data-caption="Sublimação personalizada"
+              loading="lazy"
+            >
+          </div>
+          <div class="gallery-item" data-cat="uniforme">
+            <img
+              src="https://res.cloudinary.com/dslj0yjkm/image/upload/v1781642712/ciente1_dwotft.png"
+              alt="Equipe uniformizada"
+              data-lightbox="https://res.cloudinary.com/dslj0yjkm/image/upload/v1781642712/ciente1_dwotft.png"
+              data-caption="Equipe uniformizada — resultado final"
+              loading="lazy"
+            >
+          </div>
+        </div>
+
+        <!-- CTA -->
+        <div class="text-center fade-up" style="margin-top:3rem">
+          <p style="color:var(--text-muted); margin-bottom:1.25rem">Gostou do que viu? Podemos fazer para você também.</p>
+          <a href="orcamento.html" class="btn btn-primary">Solicitar meu orçamento</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="js/layout.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    // Filter gallery
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const galleryItems = document.querySelectorAll('.gallery-item');
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+        galleryItems.forEach(item => {
+          const show = filter === 'all' || item.dataset.cat === filter;
+          item.style.display = show ? '' : 'none';
+        });
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Siri na Lata — Confecção e Serigrafia em Fortaleza. Camisetas personalizadas, uniformes, sublimação e serigrafia. +30 anos de mercado.">
+  <title>Siri na Lata — Fabricamos Conforto, Estampamos Histórias</title>
+  <link rel="icon" href="https://res.cloudinary.com/dslj0yjkm/image/upload/v1781643267/logo_rc943s.png" type="image/png">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    /* ── HERO ── */
+    .hero {
+      min-height: 100svh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+    .hero-bg-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform-origin: center;
+    }
+    .hero-bg::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        120deg,
+        rgba(10,26,60,0.88) 0%,
+        rgba(10,26,60,0.55) 55%,
+        rgba(10,26,60,0.3) 100%
+      );
+    }
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 650px;
+    }
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.25rem;
+    }
+    .hero-eyebrow::before {
+      content: '';
+      display: block;
+      width: 30px;
+      height: 2px;
+      background: var(--gold);
+      border-radius: 2px;
+    }
+    .hero h1 { margin-bottom: 1.25rem; }
+    .hero h1 em {
+      font-style: normal;
+      background: linear-gradient(135deg, var(--blue-hi), var(--blue-lo));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero-desc {
+      font-size: 1.1rem;
+      color: rgba(255,255,255,0.8);
+      max-width: 500px;
+      margin-bottom: 2rem;
+      line-height: 1.7;
+    }
+    .hero-ctas { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+    /* ── Why Uniformize ── */
+    .motivos-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.25rem;
+    }
+    .motivo {
+      background: rgba(79,168,255,0.05);
+      border: 1px solid rgba(79,168,255,0.14);
+      border-radius: var(--radius);
+      padding: 1.75rem 1.25rem;
+      text-align: center;
+      transition: transform var(--transition), border-color var(--transition);
+    }
+    .motivo:hover {
+      transform: translateY(-4px);
+      border-color: rgba(79,168,255,0.3);
+    }
+    .motivo-icon {
+      font-size: 2rem;
+      margin-bottom: 0.75rem;
+      display: block;
+    }
+    .motivo h3 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--blue-lo);
+      margin-bottom: 0.4rem;
+    }
+    .motivo p { font-size: 0.82rem; color: var(--text-muted); }
+
+    /* ── Product highlight ── */
+    .linhas-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+    .linha-card {
+      position: relative;
+      border-radius: var(--radius);
+      overflow: hidden;
+      min-height: 380px;
+      display: flex;
+      align-items: flex-end;
+    }
+    .linha-card img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+    .linha-card:hover img { transform: scale(1.05); }
+    .linha-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(0deg, rgba(10,26,60,0.92) 0%, rgba(10,26,60,0.2) 60%);
+    }
+    .linha-card-body {
+      position: relative;
+      z-index: 1;
+      padding: 1.75rem;
+    }
+    .linha-badge {
+      display: inline-block;
+      background: var(--gold);
+      color: var(--navy);
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.25rem 0.65rem;
+      border-radius: 4px;
+      margin-bottom: 0.75rem;
+    }
+    .linha-card-body h3 { font-size: 1.4rem; margin-bottom: 0.5rem; }
+    .linha-card-body p { font-size: 0.88rem; color: rgba(255,255,255,0.8); }
+
+    /* ── CTA Section ── */
+    .cta-section {
+      text-align: center;
+      padding: 5rem 0;
+      background: linear-gradient(135deg, var(--navy-light) 0%, var(--navy-mid) 100%);
+      position: relative;
+      overflow: hidden;
+    }
+    .cta-section::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 50% 100%, rgba(79,168,255,0.15) 0%, transparent 65%);
+    }
+    .cta-section > * { position: relative; z-index: 1; }
+    .cta-section h2 { margin-bottom: 1rem; }
+    .cta-section p { color: var(--text-muted); max-width: 520px; margin: 0 auto 2rem; }
+  </style>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main>
+
+    <!-- HERO -->
+    <section class="hero page-top" aria-label="Apresentação">
+      <div class="hero-bg">
+        <img
+          class="hero-bg-img"
+          src="https://res.cloudinary.com/dslj0yjkm/image/upload/v1781642715/produto8_ugum0h.png"
+          alt="Camisetas personalizadas Siri na Lata"
+          fetchpriority="high"
+        >
+      </div>
+      <div class="container">
+        <div class="hero-content fade-up">
+          <span class="hero-eyebrow">+30 anos de mercado · Fortaleza, CE</span>
+          <h1>Fabricamos conforto,<br><em>estampamos histórias</em></h1>
+          <p class="hero-desc">
+            Camisetas, uniformes e peças personalizadas com a qualidade que só quem tem três décadas de serigrafia e sublimação pode oferecer.
+          </p>
+          <div class="hero-ctas">
+            <a href="orcamento.html" class="btn btn-primary">Pedir orçamento agora</a>
+            <a href="produtos.html" class="btn btn-outline">Ver produtos</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ocean Wave Divider -->
+    <div class="ocean-divider" aria-hidden="true">
+      <svg viewBox="0 0 1440 70" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0,35 C180,70 360,0 540,35 C720,70 900,0 1080,35 C1260,70 1440,0 1440,35 L1440,70 L0,70 Z" fill="#0E2358"/>
+        <path d="M0,35 C180,70 360,0 540,35 C720,70 900,0 1080,35 C1260,70 1440,0 1440,35 L1440,70 L0,70 Z" fill="#0E2358" transform="translate(720,0)"/>
+      </svg>
+    </div>
+
+    <!-- LINHAS DE PRODUTO -->
+    <section class="section section--alt" aria-label="Linhas de produto">
+      <div class="container">
+        <div class="text-center fade-up" style="margin-bottom:2.5rem">
+          <span class="section-label">Nossas Linhas</span>
+          <h2>Do básico ao premium,<br>sempre com qualidade</h2>
+        </div>
+        <div class="linhas-grid">
+          <article class="linha-card fade-up">
+            <img src="https://res.cloudinary.com/dslj0yjkm/image/upload/v1781642714/produto1_whihv6.png" alt="Linha Premium">
+            <div class="linha-card-body">
+              <span class="linha-badge">Premium</span>
+              <h3>Fio 30.1 Premium</h3>
+              <p>100% algodão, tecido respirável, acabamento impecável. Alta durabilidade, não desbota.</p>
+            </div>
+          </article>
+          <article class="linha-card fade-up">
+            <img src="https://res.cloudinary.com/dslj0yjkm/image/upload/v1781642712/produto3_rxre4w.png" alt="Linha Promocional Dry">
+            <div class="linha-card-body">
+              <span class="linha-badge">Promocional</span>
+              <h3>Dry Promocional</h3>
+              <p>Tecido leve e fresco, estampa em alta definição. Ideal para eventos, igrejas e corridas.</p>
+            </div>
+          </article>
+          <article class="linha-card fade-up">
+            <img src="https://res.cloudinary.com/dslj0yjkm/image/upload/v1781642712/produto4_j25old.png" alt="Linha Poliamida">
+            <div class="linha-card-body">
+              <span class="linha-badge">Sport</span>
+              <h3>Poliamida</h3>
+              <p>Várias cores, lisas ou personalizadas. Perfeita para esportes, empresas e equipes.</p>
+            </div>
+          </article>
+        </div>
+        <div class="text-center" style="margin-top:2rem">
+          <a href="produtos.html" class="btn btn-outline">Ver catálogo completo</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTADORES -->
+    <section class="section" aria-label="Números da empresa">
+      <div class="container">
+        <div class="text-center fade-up" style="margin-bottom:2.5rem">
+          <span class="section-label">Nossos Números</span>
+          <h2>Três décadas de <span class="gradient-text">resultados reais</span></h2>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-item fade-up">
+            <div class="stat-number" data-counter="30" data-suffix="+">0+</div>
+            <div class="stat-label">Anos de mercado</div>
+          </div>
+          <div class="stat-item fade-up">
+            <div class="stat-number" data-counter="5000" data-suffix="+">0+</div>
+            <div class="stat-label">Peças produzidas por mês</div>
+          </div>
+          <div class="stat-item fade-up">
+            <div class="stat-number" data-counter="500" data-suffix="+">0+</div>
+            <div class="stat-label">Empresas atendidas</div>
+          </div>
+          <div class="stat-item fade-up">
+            <div class="stat-number" data-counter="100" data-suffix="%">0%</div>
+            <div class="stat-label">Comprometimento</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- POR QUE UNIFORMIZAR -->
+    <section class="section section--alt" aria-label="Por que uniformizar">
+      <div class="container">
+        <div class="text-center fade-up" style="margin-bottom:2.5rem">
+          <span class="section-label">Por que uniformizar?</span>
+          <h2>5 motivos para vestir<br>o time com a sua marca</h2>
+        </div>
+        <div class="motivos-grid">
+          <div class="motivo fade-up">
+            <span class="motivo-icon">🏅</span>
+            <h3>Credibilidade</h3>
+            <p>Equipe uniformizada transmite confiança e profissionalismo instantâneos.</p>
+          </div>
+          <div class="motivo fade-up">
+            <span class="motivo-icon">🛡️</span>
+            <h3>Segurança</h3>
+            <p>Clientes identificam facilmente quem é da equipe, criando mais segurança.</p>
+          </div>
+          <div class="motivo fade-up">
+            <span class="motivo-icon">🎯</span>
+            <h3>Fortalece a marca</h3>
+            <p>Logo e identidade visível em todo lugar onde sua equipe circular.</p>
+          </div>
+          <div class="motivo fade-up">
+            <span class="motivo-icon">🤝</span>
+            <h3>Pertencimento</h3>
+            <p>Uniforme cria identidade coletiva e engajamento entre os colaboradores.</p>
+          </div>
+          <div class="motivo fade-up">
+            <span class="motivo-icon">✅</span>
+            <h3>Organização</h3>
+            <p>Time bem apresentado é time mais organizado e motivado para trabalhar.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DEPOIMENTOS -->
+    <section class="section" aria-label="Depoimentos">
+      <div class="container">
+        <div class="text-center fade-up" style="margin-bottom:2.5rem">
+          <span class="section-label">Quem já fez</span>
+          <h2>A palavra de quem<br><span class="gradient-text">comprou e aprovou</span></h2>
+        </div>
+        <div class="testimonials-grid">
+          <div class="testimonial fade-up">
+            <p>A melhor qualidade em blusas e também profissionalismo, esse é o cara, essa é a empresa @siri.na.lata</p>
+            <cite>Cliente via Instagram</cite>
+          </div>
+          <div class="testimonial fade-up">
+            <p>Nessa eu confio e super indico. Serviço impecável do começo ao fim.</p>
+            <cite>Cliente via Instagram</cite>
+          </div>
+          <div class="testimonial fade-up">
+            <p>A melhor! Sempre superando as expectativas a cada pedido.</p>
+            <cite>Cliente via Instagram</cite>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA FINAL -->
+    <section class="cta-section" aria-label="Solicitar orçamento">
+      <div class="container">
+        <span class="section-label">Pronto para começar?</span>
+        <h2>Transforme sua ideia em algo<br>que as pessoas têm orgulho de vestir</h2>
+        <p>Fale com a gente agora. Quanto maior a quantidade, melhor o valor por peça.</p>
+        <a href="orcamento.html" class="btn btn-primary" style="font-size:1.05rem; padding:1rem 2.2rem;">
+          Solicitar orçamento grátis
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/layout.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

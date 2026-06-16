@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Catálogo de produtos Siri na Lata — Linha Premium, Dry Promocional, Poliamida. Serigrafia e sublimação profissional em Fortaleza.">
+  <title>Produtos — Siri na Lata</title>
+  <link rel="icon" href="https://res.cloudinary.com/dslj0yjkm/image/upload/v1781643267/logo_rc943s.png" type="image/png">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .produtos-header-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 4rem;
+    }
+    .produto-destaque {
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: var(--navy-mid);
+      border: 1px solid rgba(79,168,255,0.12);
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+    .produto-destaque:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+    }
+    .produto-destaque-img {
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+    .produto-destaque:hover .produto-destaque-img { transform: scale(1.04); }
+    .produto-destaque-body { padding: 1.5rem; }
+    .linha-tag {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 0.2rem 0.6rem;
+      border-radius: 4px;
+      margin-bottom: 0.75rem;
+    }
+    .linha-tag--premium  { background: var(--gold); color: var(--navy); }
+    .linha-tag--promo    { background: rgba(79,168,255,0.2); color: var(--blue-lo); }
+    .linha-tag--sport    { background: rgba(255,255,255,0.1); color: var(--white); }
+    .produto-destaque-body h3 { font-size: 1.25rem; margin-bottom: 0.5rem; }
+    .produto-destaque-body p  { font-size: 0.88rem; color: var(--text-muted); margin-bottom: 1rem; }
+    .feature-list { display: flex; flex-direction: column; gap: 0.35rem; margin-bottom: 1.25rem; }
+    .feature-list li {
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.75);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .feature-list li::before { content: '✓'; color: var(--gold); font-weight: 800; flex-shrink: 0; }
+
+    /* Técnicas */
+    .tecnicas-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+    .tecnica-card {
+      border-radius: var(--radius);
+      border: 1px solid rgba(79,168,255,0.15);
+      padding: 2rem 1.5rem;
+      background: rgba(79,168,255,0.04);
+      text-align: center;
+      transition: border-color var(--transition), background var(--transition);
+    }
+    .tecnica-card:hover {
+      border-color: var(--blue-hi);
+      background: rgba(79,168,255,0.08);
+    }
+    .tecnica-icon { font-size: 2.5rem; margin-bottom: 1rem; }
+    .tecnica-card h3 { margin-bottom: 0.6rem; }
+    .tecnica-card p  { font-size: 0.88rem; color: var(--text-muted); }
+
+    /* Faixas de quantidade */
+    .qtd-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+    .qtd-table th {
+      background: rgba(79,168,255,0.1);
+      color: var(--blue-lo);
+      font-weight: 700;
+      font-size: 0.78rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.9rem 1.25rem;
+      text-align: left;
+      border-bottom: 1px solid rgba(79,168,255,0.15);
+    }
+    .qtd-table td {
+      padding: 0.85rem 1.25rem;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+      color: rgba(255,255,255,0.85);
+    }
+    .qtd-table tr:last-child td { border-bottom: none; }
+    .qtd-table tr:hover td { background: rgba(79,168,255,0.04); }
+    .qtd-highlight { color: var(--gold); font-weight: 700; }
+    .table-wrap { background: var(--navy-mid); border: 1px solid rgba(79,168,255,0.12); border-radius: var(--radius); overflow: hidden; }
+  </style>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="page-top">
+    <div class="page-hero">
+      <div class="container page-hero-content">
+        <span class="section-label">Catálogo</span>
+        <h1>Nossos <span>produtos</span></h1>
+      </div>
+    </div>
+
+    <!-- Linhas de produto -->
+    <section class="section" aria-label="Linhas de produto">
+      <div class="container">
+        <div class="text-center fade-up" style="margin-bottom:2.5rem">
+          <span class="section-label">Linhas disponíveis</span>
+          <h2>Escolha o tecido certo<br><span class="gradient-text">para cada ocasião</span></h2>
+        </div>
+        <div class="produtos-header-grid">
+
+          <!-- Premium -->
+          <article class="produto-destaque fade-up">
+            <img class="produto-destaque-img"
+              src="https://res.cloudinary.com/dslj0yjkm/image/upload/v1781642714/produto1_whihv6.png"
+              alt="Linha Premium Fio 30.1" loading="lazy">
+            <div class="produto-destaque-body">
+              <span class="linha-tag linha-tag--premium">Premium</span>
+              <h3>Fio 30.1 — 100% Algodão</h3>
+              <p>O melhor acabamento para quem não abre mão de qualidade. Ideal para uniformes permanentes e coleções exclusivas.</p>
+              <ul class="feature-list">
+                <li>Tecido respirável e macio</li>
+                <li>Alta durabilidade — não desbota</li>
+                <li>Estampa com máxima fidelidade de cor</li>
+                <li>Acabamento premium em todos os detalhes</li>
+              </ul>
+              <a href="orcamento.html" class="btn btn-primary" style="width:100%;justify-content:center">Solicitar orçamento</a>
+            </div>
+          </article>
+
+          <!-- Dry Promocional -->
+          <article class="produto-destaque fade-up">
+            <img class="produto-destaque-img"
+              src="https://res.cloudinary.com/dslj0yjkm/image/upload/v1781642712/produto3_rxre4w.png"
+              alt="Linha Dry Promocional" loading="lazy">
+            <div class="produto-destaque-body">
+              <span class="linha-tag linha-tag--promo">Promocional</span>
+              <h3>Dry — Leve e Fresco</h3>
+              <p>Perfeito para eventos únicos, campanhas, igrejas e corridas. Ótimo custo-benefício com visual impactante.</p>
+              <ul class="feature-list">
+                <li>Tecido Dry leve e fresquinho</li>
+                <li>Estampa frente total em alta definição</li>
+                <li>Ideal para grandes volumes</li>
+                <li>Cores vibrantes e duradouras</li>
+              </ul>
+              <a href="orcamento.html" class="btn btn-primary" style="width:100%;justify-content:center">Solicitar orçamento</a>
+            </div>
+          </article>
+
+          <!-- Poliamida -->
+          <article class="produto-destaque fade-up">
+            <img class="produto-destaque-img"
+              src="https://res.cloudinary.com/dslj0yjkm/image/upload/v1781642712/produto4_j25old.png"
+              alt="Linha Poliamida" loading="lazy">
+            <div class="produto-destaque-body">
+              <span class="linha-tag linha-tag--sport">Sport</span>
+              <h3>Poliamida — Movimento Livre</h3>
+              <p>Tecido performance para esportes e atividades físicas. Disponível em diversas cores, liso ou personalizado.</p>
+              <ul class="feature-list">
+                <li>Tecido leve de alta performance</li>
+                <li>Várias cores disponíveis</li>
+                <li>Lisas ou totalmente personalizadas</li>
+                <li>Ideal para times, esportes e eventos</li>
+              </ul>
+              <a href="orcamento.html" class="btn btn-primary" style="width:100%;justify-content:center">Solicitar orçamento</a>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Ocean Divider -->
+    <div class="ocean-divider" aria-hidden="true">
+      <svg viewBox="0 0 1440 70" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0,35 C180,70 360,0 540,35 C720,70 900,0 1080,35 C1260,70 1440,0 1440,35 L1440,70 L0,70 Z" fill="#0E2358"/>
+        <path d="M0,35 C180,70 360,0 540,35 C720,70 900,0 1080,35 C1260,70 1440,0 1440,35 L1440,70 L0,70 Z" fill="#0E2358" transform="translate(720,0)"/>
+      </svg>
+    </div>
+
+    <!-- Técnicas -->
+    <section class="section section--alt" aria-label="Técnicas">
+      <div class="container">
+        <div class="text-center fade-up" style="margin-bottom:2.5rem">
+          <span class="section-label">Técnicas</span>
+          <h2>Como sua estampa<br><span class="gradient-text">ganha vida</span></h2>
+        </div>
+        <div class="tecnicas-grid">
+          <div class="tecnica-card fade-up">
+            <div class="tecnica-icon">🖨️</div>
+            <h3>Serigrafia Profissional</h3>
+            <p>Técnica tradicional com resultados excepcionais. Cores sólidas, definição de contorno e durabilidade que não desaponta.</p>
+          </div>
+          <div class="tecnica-card fade-up">
+            <div class="tecnica-icon">🌈</div>
+            <h3>Sublimação</h3>
+            <p>Líderes em sublimação na região. Estampas fotográficas, degradês e cores vivas que fazem parte do próprio tecido.</p>
+          </div>
+          <div class="tecnica-card fade-up">
+            <div class="tecnica-icon">🧵</div>
+            <h3>Bordado</h3>
+            <p>Acabamento premium para logos e detalhes. Eleva qualquer peça a um nível de sofisticação diferenciado.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Faixas de quantidade -->
+    <section class="section" aria-label="Faixas de quantidade">
+      <div class="container">
+        <div class="text-center fade-up" style="margin-bottom:2.5rem">
+          <span class="section-label">Escala de pedido</span>
+          <h2>Quanto maior a quantidade,<br><span class="gradient-text">melhor o valor por peça</span></h2>
+          <p style="color:var(--text-muted); max-width:500px; margin:1rem auto 0;">Não trabalhamos com tabela de preço fixo — cada pedido tem suas particularidades. Peça um orçamento sem compromisso.</p>
+        </div>
+        <div class="fade-up">
+          <div class="table-wrap">
+            <table class="qtd-table">
+              <thead>
+                <tr>
+                  <th>Faixa de Quantidade</th>
+                  <th>Indicado Para</th>
+                  <th>Condição</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>10 a 30 peças</td>
+                  <td>Times pequenos, presentes, grupos</td>
+                  <td>Orçamento sob consulta</td>
+                </tr>
+                <tr>
+                  <td>31 a 100 peças</td>
+                  <td>Empresas, igrejas, turmas</td>
+                  <td class="qtd-highlight">Melhor custo por peça</td>
+                </tr>
+                <tr>
+                  <td>101 a 300 peças</td>
+                  <td>Eventos, convenções, uniformes</td>
+                  <td class="qtd-highlight">Condição especial</td>
+                </tr>
+                <tr>
+                  <td>300+ peças</td>
+                  <td>Grandes eventos, redes, corporativo</td>
+                  <td class="qtd-highlight">Melhor condição do mercado</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="text-center" style="margin-top:2rem">
+            <a href="orcamento.html" class="btn btn-primary">Solicitar meu orçamento</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="js/layout.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

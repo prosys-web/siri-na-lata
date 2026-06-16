@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Central de Orçamento Inteligente — Siri na Lata. Solicite seu orçamento de camisetas e uniformes personalizados pelo WhatsApp.">
+  <title>Orçamento — Siri na Lata</title>
+  <link rel="icon" href="https://res.cloudinary.com/dslj0yjkm/image/upload/v1781643267/logo_rc943s.png" type="image/png">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .orcamento-layout {
+      display: grid;
+      grid-template-columns: 1fr 1.6fr;
+      gap: 4rem;
+      align-items: start;
+    }
+    @media (max-width: 900px) { .orcamento-layout { grid-template-columns: 1fr; } }
+
+    .orcamento-info { position: sticky; top: calc(var(--header-h) + 2rem); }
+    .orcamento-info h2 { margin-bottom: 1rem; }
+    .orcamento-info p  { color: rgba(255,255,255,0.8); margin-bottom: 1.5rem; font-size: 0.95rem; }
+
+    .info-items { display: flex; flex-direction: column; gap: 1rem; margin-bottom: 2rem; }
+    .info-item {
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+      background: rgba(79,168,255,0.05);
+      border: 1px solid rgba(79,168,255,0.12);
+      border-radius: 10px;
+      padding: 1rem 1.25rem;
+    }
+    .info-item-icon { font-size: 1.4rem; flex-shrink: 0; margin-top: 0.1rem; }
+    .info-item-text h4 { font-size: 0.9rem; font-weight: 700; margin-bottom: 0.2rem; color: var(--blue-lo); }
+    .info-item-text p  { font-size: 0.82rem; color: var(--text-muted); margin: 0; }
+
+    /* Quantity slider visual */
+    .qty-banner {
+      background: linear-gradient(135deg, rgba(240,192,64,0.12), rgba(79,168,255,0.08));
+      border: 1px solid rgba(240,192,64,0.3);
+      border-radius: var(--radius);
+      padding: 1.25rem 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+    .qty-banner p { font-size: 0.88rem; color: rgba(255,255,255,0.85); margin: 0; }
+    .qty-banner strong { color: var(--gold); }
+
+    /* Form wrapper */
+    .form-wrapper {
+      background: var(--navy-mid);
+      border: 1px solid rgba(79,168,255,0.12);
+      border-radius: var(--radius);
+      padding: 2.5rem 2rem;
+    }
+    .form-wrapper h3 { margin-bottom: 1.75rem; font-size: 1.35rem; }
+
+    #submit-btn {
+      width: 100%;
+      justify-content: center;
+      font-size: 1.05rem;
+      padding: 1rem 2rem;
+      margin-top: 0.5rem;
+      background: #25D366;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform var(--transition), box-shadow var(--transition), opacity var(--transition);
+    }
+    #submit-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(37,211,102,0.4);
+    }
+    #submit-btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+    #submit-btn svg { width: 22px; height: 22px; fill: currentColor; flex-shrink: 0; }
+
+    .form-note {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      text-align: center;
+      margin-top: 1rem;
+    }
+    .required-mark { color: var(--gold); }
+  </style>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="page-top">
+    <div class="page-hero">
+      <div class="container page-hero-content">
+        <span class="section-label">Rápido e sem complicação</span>
+        <h1>Central de <span>Orçamento</span></h1>
+      </div>
+    </div>
+
+    <section class="section" aria-label="Formulário de orçamento">
+      <div class="container">
+        <div class="orcamento-layout">
+
+          <!-- Sidebar info -->
+          <aside class="orcamento-info fade-up">
+            <span class="section-label">Como funciona</span>
+            <h2>Seu orçamento<br>em minutos</h2>
+            <p>Preencha o formulário e envie direto pelo WhatsApp. Nossa equipe responde o mais rápido possível com o melhor valor para o seu pedido.</p>
+
+            <div class="qty-banner">
+              <p>💡 <strong>Quanto maior a quantidade, melhor o valor por peça.</strong> Peça orçamento para qualquer volume — atendemos do menor ao maior pedido.</p>
+            </div>
+
+            <div class="info-items">
+              <div class="info-item">
+                <div class="info-item-icon">⚡</div>
+                <div class="info-item-text">
+                  <h4>Resposta rápida</h4>
+                  <p>Via WhatsApp, normalmente no mesmo dia.</p>
+                </div>
+              </div>
+              <div class="info-item">
+                <div class="info-item-icon">🎨</div>
+                <div class="info-item-text">
+                  <h4>Suporte à arte</h4>
+                  <p>Nossa equipe orienta caso a arte precise de ajustes.</p>
+                </div>
+              </div>
+              <div class="info-item">
+                <div class="info-item-icon">📦</div>
+                <div class="info-item-text">
+                  <h4>Prazo sob medida</h4>
+                  <p>Combinaremos o prazo mais adequado ao seu pedido.</p>
+                </div>
+              </div>
+              <div class="info-item">
+                <div class="info-item-icon">✅</div>
+                <div class="info-item-text">
+                  <h4>Sem surpresas</h4>
+                  <p>Você aprova tudo antes da produção começar.</p>
+                </div>
+              </div>
+            </div>
+          </aside>
+
+          <!-- Form -->
+          <div class="form-wrapper fade-up">
+            <h3>Preencha para receber seu orçamento</h3>
+            <form id="budget-form" novalidate>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="nome">Nome <span class="required-mark">*</span></label>
+                  <input type="text" id="nome" name="nome" placeholder="Seu nome" required autocomplete="name">
+                </div>
+                <div class="form-group">
+                  <label for="empresa">Empresa / Organização</label>
+                  <input type="text" id="empresa" name="empresa" placeholder="Opcional" autocomplete="organization">
+                </div>
+              </div>
+
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="telefone">Telefone / WhatsApp <span class="required-mark">*</span></label>
+                  <input type="tel" id="telefone" name="telefone" placeholder="(85) 9 0000-0000" required autocomplete="tel">
+                </div>
+                <div class="form-group">
+                  <label for="quantidade">Quantidade de peças <span class="required-mark">*</span></label>
+                  <input type="number" id="quantidade" name="quantidade" placeholder="Ex: 50" min="1" required>
+                </div>
+              </div>
+
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="tecido">Tipo de Tecido <span class="required-mark">*</span></label>
+                  <select id="tecido" name="tecido" required>
+                    <option value="" disabled selected>Escolha o tecido</option>
+                    <option value="Fio 30.1 Premium (100% Algodão)">Fio 30.1 Premium</option>
+                    <option value="Dry Promocional">Dry Promocional</option>
+                    <option value="Poliamida">Poliamida</option>
+                    <option value="Não sei — quero ajuda">Não sei — quero ajuda</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="tecnica">Técnica de Estampa</label>
+                  <select id="tecnica" name="tecnica">
+                    <option value="A definir">A definir</option>
+                    <option value="Serigrafia">Serigrafia</option>
+                    <option value="Sublimação">Sublimação</option>
+                    <option value="Bordado">Bordado</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="cor">Cor(es) da Peça</label>
+                  <input type="text" id="cor" name="cor" placeholder="Ex: Azul marinho, branco">
+                </div>
+                <div class="form-group">
+                  <label for="prazo">Prazo desejado</label>
+                  <input type="text" id="prazo" name="prazo" placeholder="Ex: 15 dias, até o dia 20/06">
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="observacoes">Observações / Referência da arte</label>
+                <textarea id="observacoes" name="observacoes" rows="4"
+                  placeholder="Descreva sua arte, inclua referências, link do logotipo, ou qualquer detalhe importante..."></textarea>
+              </div>
+
+              <button type="submit" id="submit-btn" disabled>
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+                </svg>
+                Enviar orçamento pelo WhatsApp
+              </button>
+              <p class="form-note">
+                <span class="required-mark">*</span> Campos obrigatórios. Ao clicar, você será redirecionado para o WhatsApp com suas informações preenchidas.
+              </p>
+            </form>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="js/layout.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
